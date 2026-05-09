@@ -1,11 +1,23 @@
-<div align="center">
+# 🚀 WalletWatch Deployment Guide
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This app is ready to be deployed on **Netlify**.
 
-  <h1>Built with AI Studio</h2>
+## 🛠 Deployment Steps
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. **Push to GitHub**: Push your code to a GitHub repository.
+2. **Connect to Netlify**:
+   - Log in to Netlify and click **"Add new site"** > **"Import an existing project"**.
+   - Choose your GitHub repository.
+3. **Configure Build Settings**:
+   - **Build Command**: `npm run build`
+   - **Publish Directory**: `dist`
+   - *Note: These are already defined in the `netlify.toml` file.*
+4. **Set Environment Variables**:
+   - Go to **Site Settings** > **Environment variables**.
+   - Add a new variable:
+     - **Key**: `GEMINI_API_KEY`
+     - **Value**: Your Google Gemini API Key.
+5. **Deploy**: Click **"Deploy site"**.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## 🔒 Security Note
+This application currently uses the Gemini API key on the client-side (embedded during the build process via Vite). For a high-security production environment, it is recommended to move AI processing to a backend proxy (like Netlify Functions) to keep your API key hidden from the browser.
